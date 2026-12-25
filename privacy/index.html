@@ -1,0 +1,760 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="nl" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Privacyverklaring - Nico van Haastrecht</title>
+<meta name="description" content="Nico van Haastrecht geeft de stabileit in projecten.">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Nico van Haastrecht">
+<meta property="og:title" content="Privacyverklaring">
+<meta property="og:url" content="nicovanhaastrecht.com/privacy/">
+
+
+  <meta property="og:description" content="Nico van Haastrecht geeft de stabileit in projecten.">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="nicovanhaastrecht.com/privacy/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Nico van Haastrecht Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- <meta name="robots" content="noindex, nofollow"> -->
+<!-- to be added/removed when testing/going live -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<link rel="icon" href="/assets/images/favicon.png">
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var masthead = document.querySelector(".masthead");
+  if (!masthead) return;
+
+  var lastY = window.scrollY;
+  var ticking = false;
+
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (y > lastY && y > 80) {
+        masthead.classList.add("masthead--hidden");     // scrolling down
+      } else if (y < lastY) {
+        masthead.classList.remove("masthead--hidden");  // scrolling up
+      }
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+});
+</script>
+
+<!-- Experience foling -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var duration = 400;   // slide length in ms
+  var delay = 0;        // pause before the slide starts in ms
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setOpen(details, want, scrollTo) {
+    details._want = want;
+
+    if (reduce) {
+      details.open = want;
+      return;
+    }
+
+    var from = details.offsetHeight;                // current visible height
+    if (details._anim) details._anim.cancel();      // stop a running slide before measuring
+
+    var to;
+    if (want) {
+      details.open = true;
+      to = details.offsetHeight;
+    } else {
+      details.open = false;
+      to = details.offsetHeight;
+      details.open = true;                          // stays open while it slides shut
+    }
+
+    details.style.overflow = "hidden";
+    var anim = details.animate(
+      { height: [from + "px", to + "px"] },
+      { duration: duration, delay: delay, easing: "ease-in-out", fill: "backwards" }
+    );
+    details._anim = anim;
+
+    anim.onfinish = function () {
+      if (details._anim !== anim) return;
+      details._anim = null;
+      details.style.overflow = "";
+      details.open = want;
+      if (want && scrollTo) {
+        details.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    };
+  }
+
+  document.querySelectorAll("#ervaring, #experience").forEach(function (section) {
+    var items = section.querySelectorAll("details");
+
+    // if several cards start open, keep only the first one open
+    var seenOpen = false;
+    items.forEach(function (details) {
+      if (details.open && seenOpen) details.open = false;
+      if (details.open) seenOpen = true;
+      details._want = details.open;
+    });
+
+    items.forEach(function (details) {
+      details.querySelector("summary").addEventListener("click", function (e) {
+        e.preventDefault();
+        var want = !details._want;
+        setOpen(details, want, want);
+        if (want) {
+          items.forEach(function (other) {
+            if (other !== details && other._want) setOpen(other, false, false);
+          });
+        }
+      });
+    });
+  });
+});
+</script>
+
+<!-- end experience folding -->
+
+<!-- begin parallax script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var bands = document.querySelectorAll(".parallax");
+  if (!bands.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var speed = 0.1;   // movement strength: 0.05 subtle, 0.15 strong
+  var ticking = false;
+
+  function update() {
+    var vh = window.innerHeight;
+    bands.forEach(function (band) {
+      var rect = band.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > vh) return;
+      var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+      band.querySelector(".parallax__bg").style.transform =
+        "translate3d(0," + (-progress * vh * speed) + "px,0)";
+    });
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+});
+</script>
+
+<!-- end parallax script -->
+
+<!-- Carousel inside parallax -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var interval = 5000;               // time per photo in ms
+  var pauseOnHover = true;           // pause while a mouse pointer is over the band
+  var respectReducedMotion = true;   // set to false to autoplay even when "Reduce motion" is on
+  var reduce = respectReducedMotion &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll(".parallax--carousel").forEach(function (root) {
+    var slides = root.querySelectorAll(".carousel__slide");
+    var dots = root.querySelectorAll(".carousel__dot");
+    if (slides.length < 2) return;
+
+    var index = 0, timer = null, visible = false, hovering = false;
+
+    function show(i) {
+      slides[index].classList.remove("is-active");
+      dots[index].classList.remove("is-active");
+      dots[index].removeAttribute("aria-current");
+      index = (i + slides.length) % slides.length;
+      slides[index].classList.add("is-active");
+      dots[index].classList.add("is-active");
+      dots[index].setAttribute("aria-current", "true");
+    }
+
+    function stop() { clearInterval(timer); timer = null; }
+
+    function restart() {
+      stop();
+      if (reduce || !visible || hovering || document.hidden) return;
+      timer = setInterval(function () { show(index + 1); }, interval);
+    }
+
+    function go(i) { show(i); restart(); }   // restart so the new photo gets its full time
+
+    root.querySelector(".carousel__btn--prev").addEventListener("click", function () { go(index - 1); });
+    root.querySelector(".carousel__btn--next").addEventListener("click", function () { go(index + 1); });
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
+
+    if (pauseOnHover) {
+      root.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "mouse") { hovering = true; stop(); }
+      });
+      root.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { hovering = false; restart(); }
+      });
+    }
+
+    var x0 = null;
+    root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+
+    document.addEventListener("visibilitychange", restart);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        restart();
+      }, { threshold: 0.25 }).observe(root);
+    } else {
+      visible = true;
+      restart();
+    }
+  });
+});
+</script>
+<!-- End Carousel inside parallax -->
+
+<!-- Begin Carousel project panels -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var autoplay = true;      // false = manual only
+  var interval = 4000;      // ms between steps (one panel per step)
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var behavior = reduce ? "auto" : "smooth";
+
+  document.querySelectorAll(".proj-carousel").forEach(function (root) {
+    var track = root.querySelector(".proj-carousel__track");
+    var controls = root.querySelector(".proj-carousel__controls");
+    var dotsBox = root.querySelector(".proj-carousel__dots");
+    var originals = Array.prototype.slice.call(track.querySelectorAll(".proj"));
+    var n = originals.length;
+    if (!n) return;
+
+    var looping = false, pitch = 0, block = 0, logical = 0;
+    var timer = null, settleTimer = null, resizeTimer = null;
+    var hovering = false, visible = false, touching = false;
+
+    function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
+    function measure() { pitch = originals[0].offsetWidth + gap(); block = n * pitch; }
+    function visibleCount() { return Math.max(1, Math.round((track.clientWidth + gap()) / pitch)); }
+
+    // jump without animation, whatever the CSS says
+    function instant(x) {
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft = x;
+      track.style.scrollBehavior = "";
+    }
+
+    function cloneOf(card) {
+      var c = card.cloneNode(true);
+      c.classList.add("proj--clone");
+      c.setAttribute("aria-hidden", "true");
+      c.setAttribute("inert", "");
+      var img = c.querySelector("img");
+      if (img) img.loading = "eager";
+      return c;
+    }
+
+    function makeClones() {
+      var before = document.createDocumentFragment();
+      var after = document.createDocumentFragment();
+      originals.forEach(function (c) {
+        before.appendChild(cloneOf(c));
+        after.appendChild(cloneOf(c));
+      });
+      track.insertBefore(before, originals[0]);
+      track.appendChild(after);
+    }
+
+    function sync() {
+      var idx = Math.round(track.scrollLeft / pitch) - n;   // index relative to the middle set
+      logical = ((idx % n) + n) % n;
+      Array.prototype.forEach.call(dotsBox.children, function (d, i) {
+        d.classList.toggle("is-active", i === logical);
+      });
+    }
+
+    function goTo(i) { track.scrollTo({ left: block + i * pitch, behavior: behavior }); }
+    function goBy(d) { track.scrollTo({ left: (Math.round(track.scrollLeft / pitch) + d) * pitch, behavior: behavior }); }
+
+    // once scrolling has stopped: if we are in a copy, jump to the identical real panel
+    function settle() {
+      if (!looping || touching) return;
+      var x = track.scrollLeft;
+      if (x < block || x >= 2 * block) {
+        instant(block + (((x - block) % block) + block) % block);
+      }
+      sync();
+    }
+
+    function stop() { clearInterval(timer); timer = null; }
+    function restart() {
+      stop();
+      if (!autoplay || reduce || !looping || !visible || hovering || touching || document.hidden) return;
+      timer = setInterval(function () { goBy(1); }, interval);
+    }
+
+    function buildDots() {
+      dotsBox.innerHTML = "";
+      if (!looping) return;
+      for (var i = 0; i < n; i++) {
+        (function (i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "proj-carousel__dot";
+          b.setAttribute("aria-label", (i + 1) + " / " + n);
+          b.addEventListener("click", function () { goTo(i); restart(); });
+          dotsBox.appendChild(b);
+        })(i);
+      }
+    }
+
+    function setup() {
+      track.querySelectorAll(".proj--clone").forEach(function (c) { c.remove(); });
+      measure();
+      looping = n > visibleCount();     // nothing to loop when every panel fits
+      controls.hidden = !looping;
+      buildDots();
+      if (looping) {
+        makeClones();
+        instant(block + logical * pitch);
+        sync();
+      } else {
+        instant(0);
+      }
+      restart();
+    }
+
+    root.querySelector(".proj-carousel__btn--prev").addEventListener("click", function () { goBy(-1); restart(); });
+    root.querySelector(".proj-carousel__btn--next").addEventListener("click", function () { goBy(1); restart(); });
+
+    track.addEventListener("scroll", function () {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 120);
+      if (looping) sync();
+    }, { passive: true });
+
+    function touchEnd() {
+      touching = false;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 150);
+      restart();
+    }
+    track.addEventListener("touchstart", function () { touching = true; stop(); }, { passive: true });
+    track.addEventListener("touchend", touchEnd, { passive: true });
+    track.addEventListener("touchcancel", touchEnd, { passive: true });
+
+    root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; stop(); } });
+    root.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovering = false; restart(); } });
+    document.addEventListener("visibilitychange", restart);
+
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(setup, 200);
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        restart();
+      }, { threshold: 0.25 }).observe(root);
+    } else {
+      visible = true;
+    }
+
+    setup();
+  });
+});
+</script>
+<!-- End Carousel project panels -->
+
+<!-- Begin long technical words hypenation list -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Write each long word with | at the places where it may break (at compound boundaries).
+  var words = [
+    "hoogspannings|schakel|stations",
+    "hoogspannings|onderstations",
+    "laagspannings|onderstations",
+    "laagspannings|installaties",
+    "hoogspannings|motor|aandrijvingen",
+    "motor|aandrijvingen",
+    "verlichtings|berekeningen",
+    "aardings|installaties",
+    "kabeldraag|installaties",
+    "noodstroom|voorzieningen",
+    "eigenbedrijfs|generator|systemen",
+    "generator|systemen"
+  ];
+
+  var rules = words.map(function (w) {
+    var parts = w.split("|"), cuts = [], n = 0;
+    for (var i = 0; i < parts.length - 1; i++) { n += parts[i].length; cuts.push(n); }
+    return { re: new RegExp(parts.join(""), "gi"), cuts: cuts };
+  });
+  
+  rules.sort(function (a, b) { return b.re.source.length - a.re.source.length; });
+
+  var root = document.querySelector(".page__content");
+  if (!root) return;
+
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (node) {
+      var tag = node.parentNode.nodeName;
+      return (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE")
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(function (node) {
+    var text = node.nodeValue, changed = text;
+    rules.forEach(function (r) {
+      changed = changed.replace(r.re, function (match) {
+        var out = "", last = 0;
+        r.cuts.forEach(function (c) { out += match.slice(last, c) + "\u00AD"; last = c; });
+        return out + match.slice(last);
+      });
+    });
+    if (changed !== text) node.nodeValue = changed;
+  });
+});
+</script>
+
+<!-- End long technical words hypenation list -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--single">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    <div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/"><img src="/assets/images/ICON-NICOvH-ENGINEER.png" alt=" "></a>
+        
+        <a class="site-title" href="/">
+           
+          
+        </a>
+        <ul class="visible-links">
+<li class="masthead__menu-item">
+              <a href="/#welkom">Welkom</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/#over-nico">Over Nico</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/#werkgebieden">Werkgebieden</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/#ervaring">Ervaring</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/#projecten">Projecten</a>
+            </li>
+<li class="masthead__menu-item lang-switcher lang-switcher--active">
+    <a href="/privacy/" hreflang="nl">NL</a>
+  </li>
+<li class="masthead__menu-item lang-switcher">
+    <a href="/en/privacy/" hreflang="en">EN</a>
+  </li>
+        </ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+    <div class="initial-content">
+      
+
+
+
+
+
+
+
+<div id="main" role="main">
+  
+
+
+
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Privacyverklaring">
+    
+    
+    
+
+    <div class="page__inner-wrap">
+      
+        <header>
+          <h1 id="page-title" class="page__title p-name" itemprop="headline">
+            <a href="nicovanhaastrecht.com/privacy/" itemprop="url">Privacyverklaring
+</a>
+          </h1>
+          
+
+
+
+        </header>
+      
+
+      <section class="page__content e-content" itemprop="text">
+        
+        <p>Laatst bijgewerkt: 23 december 2026</p>
+
+<h2 id="wie-is-verantwoordelijk">Wie is verantwoordelijk?</h2>
+
+<p>Nico van Haastrecht (Electrical Engineering and Coaching), KvK-nummer 08133866, Simon van Ooststroomhof 78 2341 KG Oegstgeest, is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze privacyverklaring.</p>
+
+<p>Contact: nico@vanhaastrecht.com, +31 648 717 371.</p>
+
+<h2 id="welke-gegevens-verwerk-ik-waarom-en-hoe-lang">Welke gegevens verwerk ik, waarom en hoe lang?</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Gegevens</th>
+      <th>Doel</th>
+      <th>Grondslag</th>
+      <th>Bewaartermijn</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Naam, e-mailadres, telefoonnummer en inhoud van je bericht</td>
+      <td>Je vraag beantwoorden en contact onderhouden</td>
+      <td>Gerechtvaardigd belang</td>
+      <td>12 maanden na het laatste contact</td>
+    </tr>
+    <tr>
+      <td>Gegevens van opdrachtgevers (naam, contactgegevens, afspraken, factuurgegevens)</td>
+      <td>Uitvoeren van de overeenkomst, administratie en facturatie</td>
+      <td>Uitvoering van de overeenkomst en wettelijke verplichting</td>
+      <td>Tot 7 jaar na afloop (fiscale bewaarplicht)</td>
+    </tr>
+    <tr>
+      <td>Technische gegevens zoals je IP-adres in serverlogs</td>
+      <td>Beveiliging en goed functioneren van de website</td>
+      <td>Gerechtvaardigd belang</td>
+      <td>7 dagen</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="delen-met-anderen">Delen met anderen</h2>
+
+<p>Ik verkoop je gegevens niet. Ik deel gegevens alleen met partijen die ik nodig heb om mijn werk te doen, zoals mijn mijn boekhouder en e-mailprovider. Met deze partijen heb ik afspraken gemaakt over zorgvuldige omgang met gegevens. Verder verstrek ik gegevens alleen als de wet dat verplicht.</p>
+
+<h2 id="cookies">Cookies</h2>
+
+<p>Deze website plaatst zelf geen cookies en gebruikt geen tracking- of analysediensten. Daarom is er geen cookiebanner. Op de website staan links naar externe media. Als je daarop klikt, geldt het privacybeleid van die partij.</p>
+
+<h2 id="beveiliging">Beveiliging</h2>
+
+<p>Ik neem passende maatregelen om je gegevens te beschermen tegen verlies en onbevoegde toegang. De website is bereikbaar via een beveiligde verbinding (HTTPS).</p>
+
+<h2 id="jouw-rechten">Jouw rechten</h2>
+
+<p>Je hebt het recht om je gegevens in te zien, te laten corrigeren of te laten verwijderen, om de verwerking te laten beperken, om bezwaar te maken en om je gegevens over te dragen. Stuur daarvoor een bericht naar nico@vanhaastrecht.com. Ik reageer binnen een maand.</p>
+
+<p>Ben je het niet eens met hoe ik met je gegevens omga? Dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl).</p>
+
+<h2 id="wijzigingen">Wijzigingen</h2>
+
+<p>Ik kan deze privacyverklaring aanpassen. De datum bovenaan laat zien wanneer dat voor het laatst is gebeurd.</p>
+
+        
+      </section>
+
+      <footer class="page__meta">
+        
+        
+
+  
+
+  
+
+
+        
+
+
+
+      </footer>
+
+      
+
+      
+
+
+    </div>
+
+    
+  </article>
+
+  
+  
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <!-- footer-override-active lang=nl --><div class="footer-columns">
+  <div class="footer-col">
+    <h4>Zakelijke gegevens</h4>
+      <address>
+		Nico van Haastrecht<br>
+		Simon van Ooststroomhof 78<br>
+		2341 KG Oegstgeest<br>
+		<a href="mailto:">nico@vanhaastrecht.com</a><br>
+		+31 648 717 371<br>
+		KvK nr.: 08133866<br>
+<!-- 
+		BTW nr.: NL001505530B39
+ -->
+	</address>
+  </div>
+
+  <div class="footer-col">
+    <h4>Volg ons</h4>
+    <ul class="social-icons"><li>
+          <a href="https://www.linkedin.com/in/nicovanhaastrecht" rel="nofollow noopener noreferrer noopener noreferrer" target="_blank">
+            <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn
+          </a>
+        </li></ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Website informatie</h4>
+    <ul>
+<li><a href="/alv/">Algemene voorwaarden</a></li>
+<li><a href="/privacy/">Privacy</a></li>
+</ul>
+  </div>
+</div>
+
+<div class="page__footer-copyright">
+  © 2026 Nico van Haastrecht.
+</div>
+      </footer>
+    </div>
+
+    
+
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

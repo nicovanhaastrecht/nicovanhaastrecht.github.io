@@ -1,0 +1,922 @@
+
+
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.28.1 by Michael Rose
+  Copyright 2013-2026 Michael Rose - mademistakes.com | @mmistakes
+  Copyright 2024-2026 iBug - ibugone.com | @iBug
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+
+<html lang="en" class="no-js" dir="ltr">
+  <head>
+    
+<meta charset="utf-8">
+
+
+<!-- begin _includes/seo.html --><title>Nico van Haastrecht</title>
+<meta name="description" content="Electrical Engineering and Coaching">
+
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Nico van Haastrecht">
+<meta property="og:title" content="Nico van Haastrecht">
+<meta property="og:url" content="nicovanhaastrecht.com/en/">
+
+
+  <meta property="og:description" content="Electrical Engineering and Coaching">
+
+
+
+  <meta property="og:image" content="nicovanhaastrecht.com/assets/images/hero-alt.png">
+  
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="nicovanhaastrecht.com/en/">
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="Nico van Haastrecht Feed">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css"></noscript>
+
+
+
+    <!-- start custom head snippets -->
+
+<!-- <meta name="robots" content="noindex, nofollow"> -->
+<!-- to be added/removed when testing/going live -->
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<link rel="icon" href="/assets/images/favicon.png">
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var masthead = document.querySelector(".masthead");
+  if (!masthead) return;
+
+  var lastY = window.scrollY;
+  var ticking = false;
+
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (y > lastY && y > 80) {
+        masthead.classList.add("masthead--hidden");     // scrolling down
+      } else if (y < lastY) {
+        masthead.classList.remove("masthead--hidden");  // scrolling up
+      }
+      lastY = y;
+      ticking = false;
+    });
+  }, { passive: true });
+});
+</script>
+
+<!-- Experience foling -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var duration = 400;   // slide length in ms
+  var delay = 0;        // pause before the slide starts in ms
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setOpen(details, want, scrollTo) {
+    details._want = want;
+
+    if (reduce) {
+      details.open = want;
+      return;
+    }
+
+    var from = details.offsetHeight;                // current visible height
+    if (details._anim) details._anim.cancel();      // stop a running slide before measuring
+
+    var to;
+    if (want) {
+      details.open = true;
+      to = details.offsetHeight;
+    } else {
+      details.open = false;
+      to = details.offsetHeight;
+      details.open = true;                          // stays open while it slides shut
+    }
+
+    details.style.overflow = "hidden";
+    var anim = details.animate(
+      { height: [from + "px", to + "px"] },
+      { duration: duration, delay: delay, easing: "ease-in-out", fill: "backwards" }
+    );
+    details._anim = anim;
+
+    anim.onfinish = function () {
+      if (details._anim !== anim) return;
+      details._anim = null;
+      details.style.overflow = "";
+      details.open = want;
+      if (want && scrollTo) {
+        details.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    };
+  }
+
+  document.querySelectorAll("#ervaring, #experience").forEach(function (section) {
+    var items = section.querySelectorAll("details");
+
+    // if several cards start open, keep only the first one open
+    var seenOpen = false;
+    items.forEach(function (details) {
+      if (details.open && seenOpen) details.open = false;
+      if (details.open) seenOpen = true;
+      details._want = details.open;
+    });
+
+    items.forEach(function (details) {
+      details.querySelector("summary").addEventListener("click", function (e) {
+        e.preventDefault();
+        var want = !details._want;
+        setOpen(details, want, want);
+        if (want) {
+          items.forEach(function (other) {
+            if (other !== details && other._want) setOpen(other, false, false);
+          });
+        }
+      });
+    });
+  });
+});
+</script>
+
+<!-- end experience folding -->
+
+<!-- begin parallax script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var bands = document.querySelectorAll(".parallax");
+  if (!bands.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var speed = 0.1;   // movement strength: 0.05 subtle, 0.15 strong
+  var ticking = false;
+
+  function update() {
+    var vh = window.innerHeight;
+    bands.forEach(function (band) {
+      var rect = band.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > vh) return;
+      var progress = (rect.top + rect.height / 2 - vh / 2) / vh;
+      band.querySelector(".parallax__bg").style.transform =
+        "translate3d(0," + (-progress * vh * speed) + "px,0)";
+    });
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+});
+</script>
+
+<!-- end parallax script -->
+
+<!-- Carousel inside parallax -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var interval = 5000;               // time per photo in ms
+  var pauseOnHover = true;           // pause while a mouse pointer is over the band
+  var respectReducedMotion = true;   // set to false to autoplay even when "Reduce motion" is on
+  var reduce = respectReducedMotion &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll(".parallax--carousel").forEach(function (root) {
+    var slides = root.querySelectorAll(".carousel__slide");
+    var dots = root.querySelectorAll(".carousel__dot");
+    if (slides.length < 2) return;
+
+    var index = 0, timer = null, visible = false, hovering = false;
+
+    function show(i) {
+      slides[index].classList.remove("is-active");
+      dots[index].classList.remove("is-active");
+      dots[index].removeAttribute("aria-current");
+      index = (i + slides.length) % slides.length;
+      slides[index].classList.add("is-active");
+      dots[index].classList.add("is-active");
+      dots[index].setAttribute("aria-current", "true");
+    }
+
+    function stop() { clearInterval(timer); timer = null; }
+
+    function restart() {
+      stop();
+      if (reduce || !visible || hovering || document.hidden) return;
+      timer = setInterval(function () { show(index + 1); }, interval);
+    }
+
+    function go(i) { show(i); restart(); }   // restart so the new photo gets its full time
+
+    root.querySelector(".carousel__btn--prev").addEventListener("click", function () { go(index - 1); });
+    root.querySelector(".carousel__btn--next").addEventListener("click", function () { go(index + 1); });
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { go(i); }); });
+
+    if (pauseOnHover) {
+      root.addEventListener("pointerenter", function (e) {
+        if (e.pointerType === "mouse") { hovering = true; stop(); }
+      });
+      root.addEventListener("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { hovering = false; restart(); }
+      });
+    }
+
+    var x0 = null;
+    root.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+
+    document.addEventListener("visibilitychange", restart);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        restart();
+      }, { threshold: 0.25 }).observe(root);
+    } else {
+      visible = true;
+      restart();
+    }
+  });
+});
+</script>
+<!-- End Carousel inside parallax -->
+
+<!-- Begin Carousel project panels -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var autoplay = true;      // false = manual only
+  var interval = 4000;      // ms between steps (one panel per step)
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var behavior = reduce ? "auto" : "smooth";
+
+  document.querySelectorAll(".proj-carousel").forEach(function (root) {
+    var track = root.querySelector(".proj-carousel__track");
+    var controls = root.querySelector(".proj-carousel__controls");
+    var dotsBox = root.querySelector(".proj-carousel__dots");
+    var originals = Array.prototype.slice.call(track.querySelectorAll(".proj"));
+    var n = originals.length;
+    if (!n) return;
+
+    var looping = false, pitch = 0, block = 0, logical = 0;
+    var timer = null, settleTimer = null, resizeTimer = null;
+    var hovering = false, visible = false, touching = false;
+
+    function gap() { return parseFloat(getComputedStyle(track).columnGap) || 0; }
+    function measure() { pitch = originals[0].offsetWidth + gap(); block = n * pitch; }
+    function visibleCount() { return Math.max(1, Math.round((track.clientWidth + gap()) / pitch)); }
+
+    // jump without animation, whatever the CSS says
+    function instant(x) {
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft = x;
+      track.style.scrollBehavior = "";
+    }
+
+    function cloneOf(card) {
+      var c = card.cloneNode(true);
+      c.classList.add("proj--clone");
+      c.setAttribute("aria-hidden", "true");
+      c.setAttribute("inert", "");
+      var img = c.querySelector("img");
+      if (img) img.loading = "eager";
+      return c;
+    }
+
+    function makeClones() {
+      var before = document.createDocumentFragment();
+      var after = document.createDocumentFragment();
+      originals.forEach(function (c) {
+        before.appendChild(cloneOf(c));
+        after.appendChild(cloneOf(c));
+      });
+      track.insertBefore(before, originals[0]);
+      track.appendChild(after);
+    }
+
+    function sync() {
+      var idx = Math.round(track.scrollLeft / pitch) - n;   // index relative to the middle set
+      logical = ((idx % n) + n) % n;
+      Array.prototype.forEach.call(dotsBox.children, function (d, i) {
+        d.classList.toggle("is-active", i === logical);
+      });
+    }
+
+    function goTo(i) { track.scrollTo({ left: block + i * pitch, behavior: behavior }); }
+    function goBy(d) { track.scrollTo({ left: (Math.round(track.scrollLeft / pitch) + d) * pitch, behavior: behavior }); }
+
+    // once scrolling has stopped: if we are in a copy, jump to the identical real panel
+    function settle() {
+      if (!looping || touching) return;
+      var x = track.scrollLeft;
+      if (x < block || x >= 2 * block) {
+        instant(block + (((x - block) % block) + block) % block);
+      }
+      sync();
+    }
+
+    function stop() { clearInterval(timer); timer = null; }
+    function restart() {
+      stop();
+      if (!autoplay || reduce || !looping || !visible || hovering || touching || document.hidden) return;
+      timer = setInterval(function () { goBy(1); }, interval);
+    }
+
+    function buildDots() {
+      dotsBox.innerHTML = "";
+      if (!looping) return;
+      for (var i = 0; i < n; i++) {
+        (function (i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "proj-carousel__dot";
+          b.setAttribute("aria-label", (i + 1) + " / " + n);
+          b.addEventListener("click", function () { goTo(i); restart(); });
+          dotsBox.appendChild(b);
+        })(i);
+      }
+    }
+
+    function setup() {
+      track.querySelectorAll(".proj--clone").forEach(function (c) { c.remove(); });
+      measure();
+      looping = n > visibleCount();     // nothing to loop when every panel fits
+      controls.hidden = !looping;
+      buildDots();
+      if (looping) {
+        makeClones();
+        instant(block + logical * pitch);
+        sync();
+      } else {
+        instant(0);
+      }
+      restart();
+    }
+
+    root.querySelector(".proj-carousel__btn--prev").addEventListener("click", function () { goBy(-1); restart(); });
+    root.querySelector(".proj-carousel__btn--next").addEventListener("click", function () { goBy(1); restart(); });
+
+    track.addEventListener("scroll", function () {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 120);
+      if (looping) sync();
+    }, { passive: true });
+
+    function touchEnd() {
+      touching = false;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 150);
+      restart();
+    }
+    track.addEventListener("touchstart", function () { touching = true; stop(); }, { passive: true });
+    track.addEventListener("touchend", touchEnd, { passive: true });
+    track.addEventListener("touchcancel", touchEnd, { passive: true });
+
+    root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; stop(); } });
+    root.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovering = false; restart(); } });
+    document.addEventListener("visibilitychange", restart);
+
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(setup, 200);
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        restart();
+      }, { threshold: 0.25 }).observe(root);
+    } else {
+      visible = true;
+    }
+
+    setup();
+  });
+});
+</script>
+<!-- End Carousel project panels -->
+
+<!-- Begin long technical words hypenation list -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Write each long word with | at the places where it may break (at compound boundaries).
+  var words = [
+    "hoogspannings|schakel|stations",
+    "hoogspannings|onderstations",
+    "laagspannings|onderstations",
+    "laagspannings|installaties",
+    "hoogspannings|motor|aandrijvingen",
+    "motor|aandrijvingen",
+    "verlichtings|berekeningen",
+    "aardings|installaties",
+    "kabeldraag|installaties",
+    "noodstroom|voorzieningen",
+    "eigenbedrijfs|generator|systemen",
+    "generator|systemen"
+  ];
+
+  var rules = words.map(function (w) {
+    var parts = w.split("|"), cuts = [], n = 0;
+    for (var i = 0; i < parts.length - 1; i++) { n += parts[i].length; cuts.push(n); }
+    return { re: new RegExp(parts.join(""), "gi"), cuts: cuts };
+  });
+  
+  rules.sort(function (a, b) { return b.re.source.length - a.re.source.length; });
+
+  var root = document.querySelector(".page__content");
+  if (!root) return;
+
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (node) {
+      var tag = node.parentNode.nodeName;
+      return (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE")
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(function (node) {
+    var text = node.nodeValue, changed = text;
+    rules.forEach(function (r) {
+      changed = changed.replace(r.re, function (match) {
+        var out = "", last = 0;
+        r.cuts.forEach(function (c) { out += match.slice(last, c) + "\u00AD"; last = c; });
+        return out + match.slice(last);
+      });
+    });
+    if (changed !== text) node.nodeValue = changed;
+  });
+});
+</script>
+
+<!-- End long technical words hypenation list -->
+
+<!-- end custom head snippets -->
+
+  </head>
+
+  <body class="layout--splash">
+    
+<nav class="skip-links" aria-label="Skip links">
+  <ul>
+    <li><a href="#site-nav" class="screen-reader-shortcut">Skip to primary navigation</a></li>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+    <div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav">
+        
+          <a class="site-logo" href="/en/"><img src="/assets/images/ICON-NICOvH-ENGINEER.png" alt=" "></a>
+        
+        <a class="site-title" href="/en/">
+           
+          
+        </a>
+        <ul class="visible-links">
+<li class="masthead__menu-item">
+              <a href="/en/#welcome">Welcome</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/en/#about-nico">About Nico</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/en/#areas">Areas of work</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/en/#experience">Experience</a>
+            </li>
+<li class="masthead__menu-item">
+              <a href="/en/#projects">Projects</a>
+            </li>
+<li class="masthead__menu-item lang-switcher">
+    <a href="/" hreflang="nl">NL</a>
+  </li>
+<li class="masthead__menu-item lang-switcher lang-switcher--active">
+    <a href="/en/" hreflang="en">EN</a>
+  </li>
+        </ul>
+        
+        <button class="greedy-nav__toggle hidden" type="button">
+          <span class="visually-hidden">Toggle menu</span>
+          <div class="navicon"></div>
+        </button>
+        <ul class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+    <div class="initial-content">
+      
+
+
+  
+
+
+
+
+
+
+
+
+<div class="page__hero--overlay" style=" background-image: url('/assets/images/hero-alt.png');">
+  
+    <div class="wrapper">
+      <h1 id="page-title" class="page__title" itemprop="headline">
+        
+          Nico van Haastrecht
+
+        
+      </h1>
+      
+        <p class="page__lead">Electrical Engineering and Coaching
+</p>
+      
+      
+
+
+
+      
+        <p>
+        
+          <a href="/en/#projects" class="btn btn--light-outline btn--large">View projects</a>
+        
+        </p>
+      
+    </div>
+  
+  
+</div>
+
+
+
+<div id="main" role="main">
+  <article class="splash" itemscope itemtype="https://schema.org/CreativeWork">
+    <meta itemprop="headline" content="Nico van Haastrecht">
+    <meta itemprop="description" content="Electrical Engineering and Coaching">
+    
+    
+
+    <section class="page__content" itemprop="text">
+      <section id="welcome">
+  <h2 id="welcome">Welcome</h2>
+
+  <p>Welcome to the website of Nico van Haastrecht. On this website you can read about how he works, which questions you can bring to him and which services he provides. Nico van Haastrecht is his name and the name of the company: the name of a self-employed professional who works as an electrical engineer on projects for the new construction or renovation of industrial installations. In these projects he is responsible for the design and realisation of the electrical installations.</p>
+
+  <p>Nico van Haastrecht has more than 39 years of experience in the polymer and refining industry, the petrochemical, pharmaceutical and food industries, the oil and gas sector, power plants, drinking water supply and high-voltage substations. The work area is international.</p>
+
+  <p>In addition to his engineering work he also offers other services, such as coaching for technical professionals. You can read more about this under <a href="/en/#areas">areas of work</a>.</p>
+</section>
+
+<section id="about-nico">
+  <h2 id="about-nico-van-haastrecht">About Nico van Haastrecht</h2>
+
+  <p><img src="/assets/images/nico.png" alt="Nico" class="about__photo"></p>
+
+  <p>Nico was born in Nieuwe Wetering and grew up with two brothers in Oude Wetering and Roelofarendsveen. He studied electrical engineering at the LTS in Oude Wetering and the MSG in Leiden, and completed his HBO (university of applied sciences) degree at the PBNA in Arnhem. He now lives in Oegstgeest with his wife and is the father of 3 (adult) children.</p>
+
+  <p>Nico is a man who takes great pleasure in life. He is actively involved with the people around him and stands firmly in society. He is involved not only in the projects he works on, but also with the team and the suppliers. He is a true ‘team player’ who knows he is part of a larger whole, that his contribution is just as important as that of all the other team members – and above all that he cannot do it alone. He is precise and sees the whole picture while keeping an eye for detail.</p>
+
+  <p>“It is my responsibility to deliver the highest possible quality in my work” is something he not only says but also radiates and delivers in his work. Through his open and inviting way of communicating, by appreciating what goes well and by naming what hinders the collaboration, he offers an inspiring environment in which everyone can feel safe and valued.</p>
+</section>
+
+<section id="areas">
+  <h2 id="areas-of-work">Areas of work</h2>
+
+  <h3 id="electrical-engineering">ELECTRICAL ENGINEERING</h3>
+
+  <p><strong>Nico van Haastrecht</strong> is a specialist in designing high-voltage and low-voltage installations for industry and high-voltage switching stations.</p>
+
+  <p>The services Nico provides include:</p>
+
+  <ul>
+    <li>Advice on new construction or on modifying/expanding existing installations</li>
+    <li>Concept, basic and detail design</li>
+    <li>Construction supervision</li>
+    <li>Factory acceptance inspections (FAT) at suppliers</li>
+    <li>Final inspections at the construction site (SAT)</li>
+    <li>Interim project engineering/management</li>
+    <li>Electrical system studies in Vison software</li>
+  </ul>
+
+  <p>The industries and sectors in which Nico van Haastrecht has experience are the polymer and refining industry, the petrochemical, pharmaceutical and food industries, the oil and gas sector, power plants, drinking water supply and high-voltage substations.</p>
+
+  <h3 id="coaching">COACHING</h3>
+
+  <p><strong>Nico van Haastrecht</strong> provides coaching for technical professionals on career issues such as:</p>
+
+  <ul>
+    <li>Guidance when changing job or employer</li>
+    <li>Support in optimising work processes and the functioning of employees in teams</li>
+    <li>Guidance in collaborating in projects</li>
+    <li>Help with creating a professional CV</li>
+  </ul>
+
+</section>
+
+<div class="parallax parallax--carousel" role="region" aria-roledescription="carousel" aria-label="Photos">
+  <div class="parallax__bg">
+<div class="carousel__slide is-active" style="background-image: url('/assets/images/carousel/slide-1.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-2.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-3.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-4.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-5.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-6.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-7.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-8.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-9.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-10.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-11.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-12.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-13.jpg');"></div>
+<div class="carousel__slide" style="background-image: url('/assets/images/carousel/slide-14.jpg');"></div>
+</div>
+
+  <div class="parallax__text">
+<h2>Projects in pictures</h2>
+<p>A selection of my work.</p>
+</div>
+
+  <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous photo">‹</button>
+  <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next photo">›</button>
+
+  <div class="carousel__dots">
+<button class="carousel__dot is-active" type="button" aria-label="1"></button><button class="carousel__dot" type="button" aria-label="2"></button><button class="carousel__dot" type="button" aria-label="3"></button><button class="carousel__dot" type="button" aria-label="4"></button><button class="carousel__dot" type="button" aria-label="5"></button><button class="carousel__dot" type="button" aria-label="6"></button><button class="carousel__dot" type="button" aria-label="7"></button><button class="carousel__dot" type="button" aria-label="8"></button><button class="carousel__dot" type="button" aria-label="9"></button><button class="carousel__dot" type="button" aria-label="10"></button><button class="carousel__dot" type="button" aria-label="11"></button><button class="carousel__dot" type="button" aria-label="12"></button><button class="carousel__dot" type="button" aria-label="13"></button><button class="carousel__dot" type="button" aria-label="14"></button>
+</div>
+</div>
+
+<section id="experience">
+  <h2 id="experience">Experience</h2>
+
+  <details>
+    <summary>
+<span class="exp__title"><strong>Installation design</strong></span>
+</summary>
+
+    <p><strong>Nico van Haastrecht</strong> has extensive experience in designing the following electrical installations:</p>
+
+    <ul>
+      <li>Low-voltage and high-voltage substations</li>
+      <li>Secondary installations for high-voltage substations</li>
+      <li>Low-voltage and high-voltage motor drives</li>
+      <li>Variable-speed motor drives (VSD) and soft starters</li>
+      <li>Emergency power and auxiliary power generator systems</li>
+      <li>Lighting and earthing installations</li>
+      <li>Emergency power supplies and UPS systems</li>
+      <li>Cable tray and cable support systems</li>
+      <li>Network, cable and lighting calculations</li>
+      <li>Electrical heat tracing installations</li>
+      <li>Telecommunication installations</li>
+      <li>Instrumentation installations</li>
+      <li>Construction supervision and execution</li>
+    </ul>
+
+  </details>
+
+  <details>
+    <summary>
+<span class="exp__title"><strong>Execution and supervision</strong></span>
+</summary>
+
+    <p>The commercial and technical content of the electrical installation designs for large multidisciplinary international projects</p>
+
+    <ul>
+      <li>Concept and detail design and realisation</li>
+      <li>Procurement of electrical components such as HV and LV switchgear, MCCs, transformers, VSDs, motors, light fittings, installation material, UPS systems, cables and bus ducts</li>
+      <li>Subcontracting of installation work to contractors</li>
+      <li>Subcontracting of detail design to contractors</li>
+    </ul>
+
+  </details>
+
+  <details>
+    <summary>
+<span class="exp__title"><strong>National and international standards</strong></span>
+</summary>
+
+    <p>Extensive knowledge of national and international standards</p>
+
+    <ul>
+      <li>NEN, IEC, NBN, DIN, DNV, NOR-SOK, NFPA, NEC and IEEE</li>
+      <li>CE marking: Machinery Directive, Low Voltage Directive, EMC, ATEX, Econorm</li>
+      <li>NEN 3140, NEN 3840 and NEN-EN 50110 – Operation of electrical installations for low and high voltage</li>
+    </ul>
+
+  </details>
+
+  <details>
+    <summary>
+<span class="exp__title"><strong>Subcontracting</strong></span>
+</summary>
+
+    <p>Coordination of work that has been outsourced through (sub)contracting</p>
+
+    <ul>
+      <li>Engineering and design (including outsourcing to high value engineering centres)</li>
+      <li>Installation work, including following up and supervising contractors during the construction phase</li>
+    </ul>
+
+  </details>
+
+  <details>
+    <summary>
+<span class="exp__title"><strong>Management</strong></span>
+</summary>
+
+    <p>Leading a team of professionals at project and department level</p>
+
+    <ul>
+      <li>Lead Engineer responsible for the electrical design of the project, working with engineers and designers within his own organisation and at external companies</li>
+      <li>Project manager responsible for the design and execution of electrical and instrumentation installations</li>
+      <li>Electrical engineering department manager for a team of 20+ employees</li>
+    </ul>
+
+  </details>
+</section>
+
+<!-- 
+<div class="parallax" style="~~parallax-image: url('/assets/images/samenwerken.png');">
+  <div class="parallax__text"><h2>Teamwork</h2><p>Nico van Haastrecht stands for open collaboration with everyone in the project team, so that we can learn from each other. In this way we build teams in which responsibility is a matter of course and is carried by everyone.</p></div>
+</div>
+ -->
+
+<div class="parallax">
+  <div class="parallax__bg" style="background-image: url('/assets/images/samenwerken.png');"></div>
+  <div class="parallax__text">
+<h2>Teamwork</h2>
+<p>Nico van Haastrecht stands for open collaboration with everyone in the project team, so that we can learn from each other. In this way we build teams in which responsibility is a matter of course and is carried by everyone.</p>
+</div>
+</div>
+
+<section id="projects">
+<h2>Projects</h2>
+
+<div class="proj-carousel" role="region" aria-roledescription="carousel" aria-label="Projects">
+  <div class="proj-carousel__track" tabindex="0">
+<article class="proj"><img src="/assets/images/projects/BYK-logo.svg" alt="BYK Deventer" loading="lazy"><div class="proj__body">
+        <h3 class="proj__title">BYK Deventer</h3>
+        <p><strong>Project Electrical Engineer</strong> – for the detail engineering, construction and commissioning phases of the BYK Hall 10 project.</p>
+</div>
+    </article><article class="proj"><img src="/assets/images/projects/HVC-logo-RGB.jpg" alt="HVC" loading="lazy"><div class="proj__body">
+        <h3 class="proj__title">HVC Alkmaar</h3>
+        <p><strong>Project Electrical Engineer</strong> – FEED and basic design of the VSI-Zuid and VSI-Oostvaart facilities. Study into an alternative grid connection because of grid congestion.</p>
+</div>
+    </article><article class="proj"><img src="/assets/images/projects/ICT%20DWG-logo.png" alt="ICT DWG" loading="lazy"><div class="proj__body">
+        <h3 class="proj__title">ICT DWG Schiedam</h3>
+        <p><strong>Electrical Lead Engineer</strong> – NTP building and the river water and cooling water pump installations of AVR Rozenburg.</p>
+</div>
+    </article><article class="proj"><img src="/assets/images/projects/EQUANS-logo.png" alt="Equans" loading="lazy"><div class="proj__body">
+        <h3 class="proj__title">Equans Rotterdam</h3>
+        <p><strong>Project Electrical Engineer</strong> – High-voltage design-and-build projects: WOS Den Haag, Hydro Extrusion Drunen, RET Rotterdam, Abbott Olst, Ducor Petrochemicals B.V. Rotterdam, Smurfit Westrock Parenco Renkum.</p>
+</div>
+    </article><article class="proj"><img src="/assets/images/projects/GIDARA-logo.jpg" alt="GIDARA Energy Schiphol" loading="lazy"><div class="proj__body">
+        <h3 class="proj__title">GIDARA Energy</h3>
+        <p><strong>Owner Electrical Engineer</strong> – FEL 1 for GIDARA’s patented HTW® 2.0 technology, FEED for <a href="https://www.gidara-energy.com/advanced-methanol-amsterdam/" target="_blank" rel="noopener noreferrer">Advanced Methanol Amsterdam (AMA)</a> and Advanced Methanol Rotterdam (AMR).</p>
+</div>
+    </article><article class="proj"><img src="/assets/images/projects/TEN-logo.png" alt="T.EN" loading="lazy"><div class="proj__body">
+        <h3 class="proj__title">T.EN Zoetermeer</h3>
+        <p><strong>Electrical Engineering Consultant</strong> – FEED and EPC for DSL-01 Project BlueSkies, development of GH2 production, GTG integration for HPCL India and MOC Thailand, revamp of HES Germany.</p>
+</div>
+    </article><article class="proj"><img src="/assets/images/projects/Iv-logo.svg" alt="Iv Offshore and Energy" loading="lazy"><div class="proj__body">
+        <h3 class="proj__title">Iv Offshore and Energy</h3>
+        <p><strong>Electrical Lead Engineer</strong> – Conwy platform in the East Irish Sea, and Dolwin Alpha and Helwin Beta – offshore AC/DC converter stations for connecting offshore wind farms.</p>
+</div>
+    </article>
+</div>
+
+  <div class="proj-carousel__controls">
+    <button class="proj-carousel__btn proj-carousel__btn--prev" type="button" aria-label="Previous projects">‹</button>
+    <div class="proj-carousel__dots"></div>
+    <button class="proj-carousel__btn proj-carousel__btn--next" type="button" aria-label="Next projects">›</button>
+  </div>
+</div>
+</section>
+
+    </section>
+  </article>
+</div>
+
+      
+    </div>
+
+    
+
+    <div id="footer" class="page__footer">
+      <footer>
+        <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+        <!-- footer-override-active lang=en --><div class="footer-columns">
+  <div class="footer-col">
+    <h4>Business details</h4>
+      <address>
+		Nico van Haastrecht<br>
+		Simon van Ooststroomhof 78<br>
+		2341 KG Oegstgeest<br>
+		<a href="mailto:">nico@vanhaastrecht.com</a><br>
+		+31 648 717 371<br>
+		KvK nr.: 08133866<br>
+<!-- 
+		VAT nr.: NL001505530B39
+ -->
+	</address>
+  </div>
+
+  <div class="footer-col">
+    <h4>Follow us</h4>
+    <ul class="social-icons"><li>
+          <a href="https://www.linkedin.com/in/nicovanhaastrecht" rel="nofollow noopener noreferrer noopener noreferrer" target="_blank">
+            <i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn
+          </a>
+        </li></ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Website information</h4>
+    <ul>
+<li><a href="/en/alv/">General conditions</a></li>
+<li><a href="/en/privacy/">Privacy</a></li>
+</ul>
+  </div>
+</div>
+
+<div class="page__footer-copyright">
+  © 2026 Nico van Haastrecht.
+</div>
+      </footer>
+    </div>
+
+    
+
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

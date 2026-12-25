@@ -1,4 +1,0 @@
-Contact: nico@vanhaastrecht.com
-Expires: 2028-12-31T00:00:00.000Z
-Preferred-Languages: ml, en
-Canonical: https://nicovanhaastrecht.com/security.txt

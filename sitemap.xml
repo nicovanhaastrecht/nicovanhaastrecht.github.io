@@ -1,43 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="https://nicovanhaastrecht.com/sitemap.xsl"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
-<loc>https://nicovanhaastrecht.com/</loc>
+<loc>nicovanhaastrecht.com/en/about/</loc>
 </url>
 <url>
-<loc>https://nicovanhaastrecht.com/algemene-voorwaarden.html</loc>
-<lastmod>2026-09-19T15:41:37+02:00</lastmod>
+<loc>nicovanhaastrecht.com/alv/</loc>
 </url>
 <url>
-<loc>https://nicovanhaastrecht.com/cookieverklaring.html</loc>
-<lastmod>2026-09-19T16:07:01+02:00</lastmod>
+<loc>nicovanhaastrecht.com/en/alv/</loc>
 </url>
 <url>
-<loc>https://nicovanhaastrecht.com/ervaring.html</loc>
-<lastmod>2026-09-19T17:28:11+02:00</lastmod>
+<loc>nicovanhaastrecht.com/</loc>
 </url>
 <url>
-<loc>https://nicovanhaastrecht.com/klanten-en-projecten-2.html</loc>
-<lastmod>2026-09-19T18:41:04+02:00</lastmod>
+<loc>nicovanhaastrecht.com/en/</loc>
 </url>
 <url>
-<loc>https://nicovanhaastrecht.com/klanten-en-projecten.html</loc>
-<lastmod>2026-09-19T18:38:18+02:00</lastmod>
+<loc>nicovanhaastrecht.com/about/</loc>
 </url>
 <url>
-<loc>https://nicovanhaastrecht.com/over-nico.html</loc>
-<lastmod>2026-09-25T19:40:35+02:00</lastmod>
-<image:image>
-<image:loc>https://nicovanhaastrecht.com/media/posts/8/IPP_2023_-6689.jpg</image:loc>
-<image:title><![CDATA[Nico van Haastrecht]]></image:title>
-</image:image>
+<loc>nicovanhaastrecht.com/en/privacy/</loc>
 </url>
 <url>
-<loc>https://nicovanhaastrecht.com/privacyverklaring.html</loc>
-<lastmod>2026-09-19T15:46:25+02:00</lastmod>
-</url>
-<url>
-<loc>https://nicovanhaastrecht.com/werkgebieden.html</loc>
-<lastmod>2026-09-19T17:29:20+02:00</lastmod>
+<loc>nicovanhaastrecht.com/privacy/</loc>
 </url>
 </urlset>

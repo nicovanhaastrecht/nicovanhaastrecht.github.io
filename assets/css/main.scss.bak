@@ -1,0 +1,339 @@
+@import "minimal-mistakes/skins/warm";
+//@import "minimal-mistakes/skins/default";
+@import "minimal-mistakes";
+
+/* Masthead: light gradient so the navy logo stays visible */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, #f4f6f8 0%, #bfd4db 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.masthead--hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+/* Let the masthead gradient show through the nav bar */
+.greedy-nav {
+  background: transparent;
+}
+
+/* Dropdown for the overflow menu (small screens) */
+.greedy-nav .hidden-links {
+  background: #f4f6f8;
+  border: 1px solid #bfd4db;
+}
+
+/* Menu toggle button */
+.greedy-nav button {
+  background-color: #6ea0be;
+}
+
+/* Search icon, if you use search */
+.greedy-nav .search__toggle {
+  color: #152c53;
+}
+
+/* Page background */
+body {
+  background: linear-gradient(180deg, #bfd4db 5%, #0e2142 100%) fixed;
+}
+
+/* Hero banner (!important is needed because the theme sets it inline) */
+/* 
+.page__hero--overlay {
+  background-image: linear-gradient(135deg, #152c53 0%, #0072a0 100%) !important;
+}
+ */
+
+/* Small gradient bar under each section heading (blue to gold) */
+section[id] h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  background: #c8af7b;
+}
+
+/* Project cards */
+.feature__item .archive__item {
+  background: linear-gradient(160deg, rgba(110, 160, 190, 0.25), rgba(21, 44, 83, 0.6));
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.feature__item .archive__item-body {
+  padding: 1rem;
+}
+
+/* Footer */
+.page__footer {
+  background: linear-gradient(180deg, #152c53 0%, #0b1a33 100%);
+}
+
+.site-logo img {
+  height: 1.75rem;     /* try 1.5rem for smaller, 2rem for larger */
+  max-height: none;
+  width: auto;
+}
+
+.masthead__inner-wrap {
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+}
+
+.lang-switcher--active a {
+  font-weight: bold;
+  pointer-events: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  max-width: 800px;      /* adjust to taste */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 3rem 1rem;
+}
+
+/* optional: let the project cards use more room */
+#projecten,
+#projects {
+  max-width: 1100px;
+}
+
+.feature__item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+#over-nico img,
+#about-nico img {
+  margin-top: 2.5rem;
+  margin-right: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 12px; /* rounder corners: 20px or more */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); /* softer: lower the last number */
+}
+
+#over-nico p + p,
+#about-nico p + p,
+#over-nico ul,
+#about-nico ul {
+  overflow: hidden;   /* keeps the text in its own column beside the photo */
+}
+
+//Site footer settings
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+
+  h4 { margin-top: 0; }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li { margin-bottom: 0.4em; }
+}
+
+.page__footer-copyright {
+  clear: both;
+  width: 100%;
+  text-align: center;
+}
+
+.page__content p,
+.page__content li {
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .page__content p,
+  .page__content li {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
+}
+
+/* Parallax band begin */
+
+$parallax-font: "Avenir Next", "Helvetica Neue", Arial, sans-serif;  /* put your chosen font here */
+
+.parallax {
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%);
+}
+
+/* Image layer: taller than the band so it can move */
+.parallax__bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -15%;
+  bottom: -15%;
+  background-position: center;
+  background-size: cover;
+  will-change: transform;
+}
+
+/* Brand-colored tint over the image */
+.parallax::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(21, 44, 83, 0.6), rgba(0, 114, 160, 0.35));
+}
+
+/* Text on top of the tint */
+.parallax__text {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 4rem 1rem;
+}
+
+.page__content .parallax,
+.page__content .parallax * {
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.page__content .parallax__text h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0;
+  border-bottom: none;
+  color: #fff;
+  font-family: $parallax-font;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  font-style: italic;
+}
+
+.page__content .parallax__text h2::after {
+  display: none;
+}
+
+.page__content .parallax__text p {
+  margin: 0;
+  color: #fff;
+  font-family: $parallax-font;
+  font-weight: 400;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  font-style: italic;
+}
+
+/* Prevents a horizontal scrollbar from the full-width trick */
+body {
+  overflow-x: clip;
+}
+/* parallax band end */
+
+
+
+/* Begin Experience folding */
+
+#ervaring details,
+#experience details {
+  margin-bottom: 0.75rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: linear-gradient(160deg, rgba(110, 160, 190, 0.2), rgba(21, 44, 83, 0.5));
+}
+
+#ervaring summary,
+#experience summary {
+  padding: 0.8rem 0;
+  text-align: left;
+  cursor: pointer;
+  list-style: none;
+}
+
+#ervaring summary::-webkit-details-marker,
+#experience summary::-webkit-details-marker {
+  display: none;
+}
+
+#ervaring summary::after,
+#experience summary::after {
+  content: "+";
+  float: right;
+  color: #c8af7b;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+#ervaring details[open] summary::after,
+#experience details[open] summary::after {
+  content: "–";
+}
+
+#ervaring details[open] summary,
+#experience details[open] summary {
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#ervaring details li,
+#experience details li {
+  text-align: left;
+}
+
+.fold-controls {
+  text-align: left;
+}
+
+.fold-controls button {
+  margin-right: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #6ea0be;
+  border-radius: 6px;
+  background: transparent;
+  color: #bfd4db;
+  cursor: pointer;
+}
+
+.fold-controls button:hover {
+  background: rgba(110, 160, 190, 0.2);
+}
+
+/* end Experiences folding */

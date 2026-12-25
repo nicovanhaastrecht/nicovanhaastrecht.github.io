@@ -1,7 +1,1 @@
-User-agent: ChatGPT-User
-Disallow: /
-User-agent: CCBot
-Disallow: /
-User-agent: *
-Disallow:
-Sitemap: https://nicovanhaastrecht.com/sitemap.xml
+Sitemap: nicovanhaastrecht.com/sitemap.xml
